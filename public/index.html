@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Customer Support Demo — Kyoto Concierge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f4efe6;
+            --paper-card: #fbf8f3;
+            --ink: #181a17;
+            --muted: #5c6057;
+            --accent: #3f6212;
+            --accent-hover: #365314;
+            --seal: #b45309;
+            --line: rgba(24, 26, 23, 0.12);
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(63, 98, 18, 0.08), transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(180, 83, 9, 0.07), transparent 48%);
+            overflow-x: hidden;
+        }
+        .font-editorial {
+            font-family: 'Fraunces', 'Hind Siliguri', serif;
+        }
+        .paper-card {
+            background: var(--paper-card);
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 32px rgba(24, 26, 23, 0.05);
+        }
+        .msg-in {
+            animation: msgIn 0.22s ease-out both;
+        }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .dot { animation: dotPulse 1.2s infinite ease-in-out; }
+        .dot:nth-child(2) { animation-delay: 0.18s; }
+        .dot:nth-child(3) { animation-delay: 0.36s; }
+        @keyframes dotPulse {
+            0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+            40% { opacity: 1; transform: translateY(-3px); }
+        }
+        #messages::-webkit-scrollbar { width: 6px; }
+        #messages::-webkit-scrollbar-thumb {
+            background: rgba(24, 26, 23, 0.18);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 selection:bg-[#3f6212]/15">
+    <main class="max-w-4xl w-full space-y-8 pr-0 lg:pr-[390px] transition-all">
+        <div class="flex flex-wrap items-center gap-3 text-xs tracking-wide uppercase text-[#5c6057]">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3f6212]/10 text-[#3f6212] font-semibold border border-[#3f6212]/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#3f6212]"></span>
+                Washi &amp; Matcha Edition
+            </span>
+            <span>White-Label Concierge</span>
+            <span class="text-[#b45309] font-semibold">No. 04</span>
+        </div>
+
+        <div class="space-y-4">
+            <h1 class="font-editorial text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-[#181a17]">
+                Quietly smart support, <br />
+                <span class="text-[#3f6212] italic">built to convert.</span>
+            </h1>
+            <p class="text-[#5c6057] text-base sm:text-lg max-w-2xl leading-relaxed">
+                An editorial white-label support agent with live order lookup, Bengali/Banglish/English replies, and instant brand switching.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <button id="openChatHero"
+                class="px-6 py-3 rounded-xl bg-[#3f6212] hover:bg-[#365314] text-[#fbf8f3] font-semibold text-sm shadow-sm transition">
+                Open Concierge
+            </button>
+            <button id="openBrandModal"
+                class="px-5 py-3 rounded-xl paper-card hover:border-[#181a17]/30 text-[#181a17] font-medium text-sm transition">
+                Brand Palette
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="paper-card rounded-2xl p-5">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#b45309] mb-1.5">01 / Orders</div>
+                <p class="text-sm text-[#42463e] leading-relaxed">Checks <span class="font-semibold text-[#181a17]">ORD-101</span>, <span class="font-semibold text-[#181a17]">ORD-102</span>, and <span class="font-semibold text-[#181a17]">ORD-103</span> on demand.</p>
+            </div>
+            <div class="paper-card rounded-2xl p-5">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#3f6212] mb-1.5">02 / Bilingual</div>
+                <p class="text-sm text-[#42463e] leading-relaxed">Mirrors Bengali, Banglish, and English in the same thread.</p>
+            </div>
+            <div class="paper-card rounded-2xl p-5">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-[#181a17] mb-1.5">03 / Modular</div>
+                <p class="text-sm text-[#42463e] leading-relaxed">Swap store copy, policies, and palette per client.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Palette Modal -->
+    <div id="brandModal" class="hidden fixed inset-0 z-50 bg-[#181a17]/40 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="paper-card rounded-2xl w-full max-w-md p-6 space-y-5 msg-in">
+            <div class="flex items-center justify-between border-b border-[#181a17]/10 pb-3">
+                <div>
+                    <h3 class="font-editorial font-bold text-lg text-[#181a17]">Client Palette Preview</h3>
+                    <p class="text-xs text-[#5c6057]">Switch editorial accents for demos</p>
+                </div>
+                <button id="closeBrandModal" class="text-[#5c6057] hover:text-[#181a17] text-xl leading-none">&times;</button>
+            </div>
+            <div class="space-y-3.5 text-sm">
+                <div>
+                    <label class="block text-xs text-[#5c6057] mb-1">Brand Name</label>
+                    <input id="cfgTitle" type="text" value="Customer Support AI"
+                        class="w-full bg-[#f4efe6] border border-[#181a17]/15 rounded-xl px-3.5 py-2 text-[#181a17] focus:outline-none focus:border-[#3f6212]" />
+                </div>
+                <div>
+                    <label class="block text-xs text-[#5c6057] mb-1">Paper Accent</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-theme="matcha" class="theme-btn py-2 rounded-xl border border-[#3f6212] bg-[#3f6212]/10 text-[#3f6212] text-xs font-semibold">Matcha</button>
+                        <button type="button" data-theme="terracotta" class="theme-btn py-2 rounded-xl border border-[#181a17]/15 bg-[#f4efe6] text-[#181a17] text-xs font-medium">Terracotta</button>
+                        <button type="button" data-theme="indigo" class="theme-btn py-2 rounded-xl border border-[#181a17]/15 bg-[#f4efe6] text-[#181a17] text-xs font-medium">Indigo Ink</button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button id="saveBrandCfg" class="px-5 py-2.5 rounded-xl bg-[#181a17] hover:bg-[#2c3029] text-[#fbf8f3] text-sm font-semibold transition">
+                    Apply Palette
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toggle -->
+    <button id="chatToggle" aria-label="Toggle Support Chat"
+        class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#181a17] hover:bg-[#2c3029] text-[#fbf8f3] font-semibold text-sm shadow-lg transition">
+        <span class="w-2 h-2 rounded-full bg-[#a3e635]"></span>
+        <span>Concierge</span>
+    </button>
+
+    <!-- Chat Drawer -->
+    <section id="chatBox"
+        class="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] sm:w-[390px] h-[535px] max-h-[78vh] paper-card rounded-2xl shadow-2xl flex flex-col overflow-hidden msg-in">
+        <div class="px-5 py-4 bg-[#181a17] text-[#fbf8f3] flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div id="drawerBadge" class="w-10 h-10 rounded-xl bg-[#3f6212] text-[#fbf8f3] font-editorial font-bold flex items-center justify-center">AI</div>
+                <div>
+                    <h2 id="drawerTitle" class="font-semibold text-sm leading-tight">Customer Support AI</h2>
+                    <p class="text-[11px] text-[#d9f99d] mt-0.5">● Online 24/7 • Editorial Desk</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1">
+                <button id="clearChat" title="Clear chat" class="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-white/10 transition">↻</button>
+                <button id="closeChat" title="Close" class="p-2 rounded-lg text-stone-300 hover:text-white hover:bg-white/10 transition text-lg leading-none">&times;</button>
+            </div>
+        </div>
+
+        <div id="messages" class="flex-1 p-4 space-y-3.5 overflow-y-auto text-sm bg-[#f9f6f0]">
+            <div class="flex items-start gap-2.5 msg-in">
+                <div class="w-7 h-7 rounded-lg bg-[#3f6212]/15 text-[#3f6212] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">AI</div>
+                <div class="bg-white border border-[#181a17]/10 text-[#181a17] px-3.5 py-2.5 rounded-2xl rounded-tl-sm max-w-[82%] leading-relaxed shadow-2xs">
+                    হ্যালো! আমি আপনাকে কীভাবে সাহায্য করতে পারি? অর্ডার স্ট্যাটাস, ডেলিভারি চার্জ বা রিটার্ন পলিসি সম্পর্কে জিজ্ঞেস করতে পারেন।
+                </div>
+            </div>
+        </div>
+
+        <div class="px-4 py-2 flex gap-1.5 overflow-x-auto border-t border-[#181a17]/10 bg-[#f4efe6]">
+            <button type="button" data-q="ORD-101 এর অবস্থা কী?" class="quick-q shrink-0 text-[11px] px-2.5 py-1.5 rounded-full bg-white hover:bg-[#3f6212]/10 border border-[#181a17]/15 text-[#181a17] transition">ORD-101 status</button>
+            <button type="button" data-q="ডেলিভারি চার্জ কত?" class="quick-q shrink-0 text-[11px] px-2.5 py-1.5 rounded-full bg-white hover:bg-[#3f6212]/10 border border-[#181a17]/15 text-[#181a17] transition">Delivery fee</button>
+            <button type="button" data-q="Return policy ki?" class="quick-q shrink-0 text-[11px] px-2.5 py-1.5 rounded-full bg-white hover:bg-[#3f6212]/10 border border-[#181a17]/15 text-[#181a17] transition">Return policy</button>
+        </div>
+
+        <form id="chatForm" class="p-3.5 border-t border-[#181a17]/10 bg-[#fbf8f3] flex items-center gap-2">
+            <input id="userInput" type="text" placeholder="আপনার প্রশ্ন লিখুন..." required autocomplete="off"
+                class="flex-1 bg-[#f4efe6] border border-[#181a17]/15 focus:border-[#3f6212] rounded-xl px-4 py-2.5 text-sm text-[#181a17] placeholder-[#6b7066] focus:outline-none" />
+            <button type="submit" id="sendBtn"
+                class="px-4 py-2.5 rounded-xl bg-[#3f6212] hover:bg-[#365314] disabled:opacity-50 text-[#fbf8f3] text-sm font-semibold transition">
+                Send
+            </button>
+        </form>
+    </section>
+
+    <script>
+        const chatToggle = document.getElementById('chatToggle');
+        const openChatHero = document.getElementById('openChatHero');
+        const closeChat = document.getElementById('closeChat');
+        const clearChat = document.getElementById('clearChat');
+        const chatBox = document.getElementById('chatBox');
+        const chatForm = document.getElementById('chatForm');
+        const userInput = document.getElementById('userInput');
+        const messages = document.getElementById('messages');
+        const sendBtn = document.getElementById('sendBtn');
+        const brandModal = document.getElementById('brandModal');
+        const openBrandModal = document.getElementById('openBrandModal');
+        const closeBrandModal = document.getElementById('closeBrandModal');
+        const saveBrandCfg = document.getElementById('saveBrandCfg');
+        const cfgTitle = document.getElementById('cfgTitle');
+        const drawerTitle = document.getElementById('drawerTitle');
+        const drawerBadge = document.getElementById('drawerBadge');
+
+        const history = [];
+        let selectedTheme = 'matcha';
+        const palettes = {
+            matcha: { accent: '#3f6212', hover: '#365314' },
+            terracotta: { accent: '#b45309', hover: '#92400e' },
+            indigo: { accent: '#312e81', hover: '#1e1b4b' }
+        };
+
+        openBrandModal.onclick = () => brandModal.classList.remove('hidden');
+        closeBrandModal.onclick = () => brandModal.classList.add('hidden');
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+            btn.onclick = () => {
+                selectedTheme = btn.dataset.theme;
+                document.querySelectorAll('.theme-btn').forEach((b) => b.className = 'theme-btn py-2 rounded-xl border border-[#181a17]/15 bg-[#f4efe6] text-[#181a17] text-xs font-medium');
+                btn.className = 'theme-btn py-2 rounded-xl border border-[#181a17] bg-[#181a17] text-[#fbf8f3] text-xs font-semibold';
+            };
+        });
+        saveBrandCfg.onclick = () => {
+            const p = palettes[selectedTheme] || palettes.matcha;
+            document.documentElement.style.setProperty('--accent', p.accent);
+            document.documentElement.style.setProperty('--accent-hover', p.hover);
+            drawerBadge.style.backgroundColor = p.accent;
+            sendBtn.style.backgroundColor = p.accent;
+            openChatHero.style.backgroundColor = p.accent;
+            if (cfgTitle.value.trim()) drawerTitle.textContent = cfgTitle.value.trim();
+            brandModal.classList.add('hidden');
+        };
+
+        const nowTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        function openDrawer() { chatBox.classList.remove('hidden'); userInput.focus(); }
+        chatToggle.onclick = () => chatBox.classList.contains('hidden') ? openDrawer() : chatBox.classList.add('hidden');
+        openChatHero.onclick = openDrawer;
+        closeChat.onclick = () => chatBox.classList.add('hidden');
+
+        clearChat.onclick = () => {
+            history.length = 0;
+            messages.innerHTML = `<div class="flex items-start gap-2.5 msg-in"><div class="w-7 h-7 rounded-lg bg-[#3f6212]/15 text-[#3f6212] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">AI</div><div class="bg-white border border-[#181a17]/10 text-[#181a17] px-3.5 py-2.5 rounded-2xl rounded-tl-sm max-w-[82%] leading-relaxed">চ্যাট রিসেট হয়েছে। নতুন করে কী জানতে চান?</div></div>`;
+        };
+
+        function addMessage(text, isUser = false) {
+            const wrap = document.createElement('div');
+            wrap.className = isUser ? 'flex justify-end msg-in' : 'flex items-start gap-2.5 msg-in';
+            const bubble = document.createElement('div');
+            bubble.innerText = text;
+
+            if (isUser) {
+                const col = document.createElement('div');
+                col.className = 'flex flex-col items-end max-w-[82%]';
+                bubble.className = 'bg-[#181a17] text-[#fbf8f3] px-3.5 py-2.5 rounded-2xl rounded-br-sm leading-relaxed shadow-xs';
+                const ts = document.createElement('span');
+                ts.className = 'text-[10px] text-[#6b7066] mt-1 pr-1';
+                ts.textContent = nowTime();
+                col.append(bubble, ts);
+                wrap.appendChild(col);
+            } else {
+                const avatar = document.createElement('div');
+                avatar.className = 'w-7 h-7 rounded-lg bg-[#3f6212]/15 text-[#3f6212] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5';
+                avatar.textContent = 'AI';
+                const col = document.createElement('div');
+                col.className = 'max-w-[82%]';
+                bubble.className = 'bg-white border border-[#181a17]/10 text-[#181a17] px-3.5 py-2.5 rounded-2xl rounded-tl-sm leading-relaxed shadow-2xs';
+                const meta = document.createElement('div');
+                meta.className = 'flex items-center gap-2 text-[10px] text-[#6b7066] mt-1 pl-1';
+                const ts = document.createElement('span');
+                ts.textContent = nowTime();
+                const copyBtn = document.createElement('button');
+                copyBtn.type = 'button';
+                copyBtn.className = 'hover:text-[#181a17] transition';
+                copyBtn.textContent = 'Copy';
+                copyBtn.onclick = () => { navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied'; setTimeout(() => (copyBtn.textContent = 'Copy'), 1200); };
+                meta.append(ts, copyBtn);
+                col.append(bubble, meta);
+                wrap.append(avatar, col);
+            }
+            messages.appendChild(wrap);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function showTyping() {
+            const el = document.createElement('div');
+            el.id = 'typingRow';
+            el.className = 'flex items-start gap-2.5 msg-in';
+            el.innerHTML = `<div class="w-7 h-7 rounded-lg bg-[#3f6212]/15 text-[#3f6212] flex items-center justify-center text-xs font-bold shrink-0">AI</div><div class="bg-white border border-[#181a17]/10 px-4 py-3 rounded-2xl rounded-tl-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3f6212] dot"></span><span class="w-1.5 h-1.5 rounded-full bg-[#3f6212] dot"></span><span class="w-1.5 h-1.5 rounded-full bg-[#3f6212] dot"></span></div>`;
+            messages.appendChild(el);
+            messages.scrollTop = messages.scrollHeight;
+        }
+        function hideTyping() { const el = document.getElementById('typingRow'); if (el) el.remove(); }
+
+        async function sendQuestion(text) {
+            if (!text.trim()) return;
+            addMessage(text, true);
+            sendBtn.disabled = true;
+            showTyping();
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text, history }),
+                });
+                const data = await res.json();
+                hideTyping();
+                if (data.reply) {
+                    addMessage(data.reply, false);
+                    history.push({ role: 'user', text }, { role: 'model', text: data.reply });
+                } else {
+                    addMessage(data.error || 'Error getting reply.', false);
+                }
+            } catch {
+                hideTyping();
+                addMessage('সার্ভারের সাথে সংযোগ করা যাচ্ছে না।', false);
+            } finally {
+                sendBtn.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        chatForm.addEventListener('submit', (e) => { e.preventDefault(); const t = userInput.value.trim(); if (!t) return; userInput.value = ''; sendQuestion(t); });
+        document.querySelectorAll('.quick-q').forEach((btn) => btn.addEventListener('click', () => { openDrawer(); sendQuestion(btn.dataset.q); }));
+    </script>
+
+  <div id="agencyBar" style="position:fixed;top:16px;right:16px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;">
+    <button id="openConfigModal" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(24,26,23,.2);background:#fbf8f3;color:#181a17;font-size:12px;font-weight:600;cursor:pointer;">Store & Brand Config</button>
+    <button id="openTicketsModal" style="padding:8px 14px;border-radius:10px;border:1px solid rgba(24,26,23,.2);background:#fbf8f3;color:#181a17;font-size:12px;font-weight:600;cursor:pointer;">Tickets (<span id="ticketCount">0</span>)</button>
+    <button id="toggleTicketForm" style="padding:8px 14px;border-radius:10px;border:none;background:#181a17;color:#fbf8f3;font-size:12px;font-weight:600;cursor:pointer;">Ticket</button>
+    <button id="exportChat" style="padding:8px 14px;border-radius:10px;border:none;background:#3f6212;color:#fbf8f3;font-size:12px;font-weight:600;cursor:pointer;">Export</button>
+  </div>
+  <script>
+  (async function(){
+    const refreshCount = async () => {
+      try { const r = await fetch("/api/tickets"); const d = await r.json(); const el = document.getElementById("ticketCount"); if (el && Array.isArray(d)) el.textContent = d.length; } catch {}
+    };
+    refreshCount();
+    document.getElementById("openConfigModal").onclick = async () => {
+      const r = await fetch("/api/config"); const cfg = await r.json();
+      const name = prompt("Store Name:", cfg.name || "Our Store"); if (!name) return;
+      const delivery = prompt("Delivery Policy:", cfg.delivery || "");
+      const returnPolicy = prompt("Return Policy:", cfg.returnPolicy || "");
+      await fetch("/api/config", { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...cfg, name, delivery, returnPolicy}) });
+      alert("Saved!"); location.reload();
+    };
+    document.getElementById("openTicketsModal").onclick = async () => {
+      const r = await fetch("/api/tickets"); const d = await r.json();
+      alert(d.length ? d.map(t => t.id + " | " + t.name + " | " + t.issue).join("\n") : "No tickets yet.");
+    };
+    document.getElementById("toggleTicketForm").onclick = async () => {
+      const name = prompt("Your Name:"); const contact = prompt("Email/Phone:"); const issue = prompt("Issue:");
+      if (!name || !contact || !issue) return;
+      const r = await fetch("/api/tickets", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({name, contact, issue}) });
+      const d = await r.json(); alert("Created: " + (d.ticket && d.ticket.id ? d.ticket.id : "OK")); refreshCount();
+    };
+    document.getElementById("exportChat").onclick = () => {
+      const box = document.querySelector("#messages, [id*='message'], .chat-messages");
+      const txt = box ? box.innerText : document.body.innerText;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], {type:"text/plain;charset=utf-8"}));
+      a.download = "support-chat.txt"; a.click();
+    };
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Our Store",
+  "hours": "Sat-Thu, 9 AM - 10 PM",
+  "delivery": "Inside: 24-48h ($3), Outside: 3-5d ($6)",
+  "returnPolicy": "7-day easy return for unused items.",
+  "supportEmail": "support@example.com",
+  "orders": {
+    "ORD-101": "Shipped - Arriving tomorrow",
+    "ORD-102": "Processing - Packing at warehouse",
+    "ORD-103": "Delivered - Signed by customer"
+  }
+}
